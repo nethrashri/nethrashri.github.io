@@ -1,134 +1,304 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Nethra Shri  P | Data Scientist & GenAI Specialist</title>
-    <script src="https://cdn.tailwindcss.com"></script>
-    <style>
-        @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;600;700&display=swap');
-        body { font-family: 'Plus Jakarta Sans', sans-serif; scroll-behavior: smooth; }
-        .gradient-text { background: linear-gradient(90deg, #3b82f6, #8b5cf6); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
-    </style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Nethra Shri Palaniappan</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-color: #ffffff;
+      --text-color: #222222;
+      --muted-color: #666666;
+      --accent-color: #0076df;
+      --border-color: #e5e5e5;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg-color);
+      color: var(--text-color);
+      line-height: 1.65;
+      font-size: 16px;
+    }
+
+    /* Top Navigation */
+    header {
+      border-bottom: 1px solid var(--border-color);
+      padding: 1.1rem 0;
+      position: sticky;
+      top: 0;
+      background: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(4px);
+    }
+
+    .nav-container {
+      max-width: 820px;
+      margin: 0 auto;
+      padding: 0 1.5rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .site-title {
+      font-weight: 600;
+      font-size: 1.05rem;
+      color: var(--text-color);
+      text-decoration: none;
+    }
+
+    nav a {
+      margin-left: 1.4rem;
+      text-decoration: none;
+      color: var(--muted-color);
+      font-size: 0.95rem;
+      transition: color 0.2s;
+    }
+
+    nav a:hover,
+    nav a.active {
+      color: var(--accent-color);
+      font-weight: 500;
+    }
+
+    /* Main Content Container */
+    main {
+      max-width: 820px;
+      margin: 3rem auto;
+      padding: 0 1.5rem;
+    }
+
+    /* Hero / Bio Section */
+    .profile-header {
+      margin-bottom: 1.5rem;
+    }
+
+    .profile-header h1 {
+      font-size: 2.1rem;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      margin-bottom: 0.2rem;
+    }
+
+    .profile-subtitle {
+      color: var(--muted-color);
+      font-size: 0.95rem;
+    }
+
+    .bio-section {
+      display: block;
+    }
+
+    .profile-pic {
+      float: right;
+      width: 190px;
+      height: 190px;
+      object-fit: cover;
+      border-radius: 6px;
+      margin: 0.25rem 0 1rem 2rem;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
+    }
+
+    .bio-section p {
+      margin-bottom: 1.1rem;
+      color: #333;
+    }
+
+    .bio-section a {
+      color: var(--accent-color);
+      text-decoration: none;
+    }
+
+    .bio-section a:hover {
+      text-decoration: underline;
+    }
+
+    .clearfix::after {
+      content: "";
+      clear: both;
+      display: table;
+    }
+
+    /* Section Lists (Projects / Highlights / Posts) */
+    section {
+      margin-top: 2.8rem;
+    }
+
+    section h2 {
+      font-size: 1.35rem;
+      font-weight: 500;
+      margin-bottom: 1rem;
+      padding-bottom: 0.4rem;
+      border-bottom: 1px solid var(--border-color);
+    }
+
+    .item-list {
+      list-style: none;
+    }
+
+    .item-list li {
+      display: flex;
+      align-items: baseline;
+      padding: 0.55rem 0;
+      border-bottom: 1px solid #f4f4f4;
+    }
+
+    .item-date {
+      min-width: 120px;
+      font-size: 0.88rem;
+      color: var(--muted-color);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .item-link {
+      color: var(--accent-color);
+      text-decoration: none;
+      font-weight: 400;
+    }
+
+    .item-link:hover {
+      text-decoration: underline;
+    }
+
+    /* Social Footer */
+    footer {
+      max-width: 820px;
+      margin: 4rem auto 2.5rem;
+      padding: 1.5rem 1.5rem 0;
+      border-top: 1px solid var(--border-color);
+      text-align: center;
+      color: var(--muted-color);
+      font-size: 0.9rem;
+    }
+
+    .social-links {
+      margin-bottom: 0.75rem;
+    }
+
+    .social-links a {
+      color: var(--text-color);
+      text-decoration: none;
+      margin: 0 0.75rem;
+      font-weight: 500;
+    }
+
+    .social-links a:hover {
+      color: var(--accent-color);
+    }
+
+    @media (max-width: 600px) {
+      .profile-pic {
+        float: none;
+        display: block;
+        margin: 0 auto 1.5rem;
+        width: 160px;
+        height: 160px;
+      }
+      .item-list li {
+        flex-direction: column;
+      }
+      .item-date {
+        margin-bottom: 0.2rem;
+      }
+    }
+  </style>
 </head>
-<body class="bg-[#0f172a] text-slate-300">
+<body>
 
-    <nav class="fixed w-full z-50 bg-[#0f172a]/80 backdrop-blur-md border-b border-slate-800">
-        <div class="max-w-6xl mx-auto px-6 py-4 flex justify-between items-center">
-            <span class="text-white font-bold tracking-tighter text-xl">NETHRA SHRI P.</span>
-            <div class="hidden md:flex space-x-8 text-sm font-medium">
-                <a href="#about" class="hover:text-blue-400 transition">About</a>
-                <a href="#skills" class="hover:text-blue-400 transition">Skills</a>
-                <a href="#projects" class="hover:text-blue-400 transition">Projects</a>
-                <a href="mailto:nethrashri@rediffmail.com" class="text-white border border-blue-500 px-4 py-1.5 rounded-full hover:bg-blue-500/10 transition">Contact</a>
-            </div>
-        </div>
-    </nav>
+  <header>
+    <div class="nav-container">
+      <a href="#about" class="site-title">Nethra Shri Palaniappan</a>
+      <nav>
+        <a href="#about" class="active">About</a>
+        <a href="#projects">Projects</a>
+        <a href="#experience">Experience</a>
+        <a href="#certifications">Certifications</a>
+      </nav>
+    </div>
+  </header>
 
-    <section id="about" class="pt-32 pb-20 px-6 max-w-6xl mx-auto">
-        <div class="flex flex-col md:flex-row items-center gap-12">
-            <div class="md:w-2/3">
-                <h2 class="text-blue-500 font-semibold tracking-widest uppercase text-sm mb-4">Data Scientist | GenAI & LLM Specialist</h2>
-                <h1 class="text-5xl md:text-7xl font-bold text-white mb-6 leading-tight">
-                    Engineering Intelligence with <span class="gradient-text">Generative AI.</span>
-                </h1>
-                <p class="text-lg text-slate-400 mb-8 max-w-2xl leading-relaxed">
-                    Innovative Data Scientist with over 12 years of experience. Expert in solving complex business problems using 
-                    <strong>LLMs, RAG architectures, and Agentic AI</strong> across Telecommunications, FMCG, and Healthcare.
-                </p>
-                <div class="flex gap-4">
-                    <a href="https://www.linkedin.com/in/nethra-shri-45773975/" target="_blank" class="bg-blue-600 text-white px-8 py-3 rounded-lg font-semibold hover:bg-blue-700 transition">LinkedIn Profile</a>
-                    <a href="mailto:nethrashri@rediffmail.com" class="bg-slate-800 text-white px-8 py-3 rounded-lg font-semibold hover:bg-slate-700 transition">Email Me</a>
-                </div>
-            </div>
-        </div>
+  <main>
+    <div class="profile-header" id="about">
+      <h1>Nethra Shri Palaniappan</h1>
+      <p class="profile-subtitle">AI/ML &amp; Generative AI Specialist &bull; Chennai, India</p>
+    </div>
+
+    <div class="bio-section clearfix">
+      <!-- Replace src with your actual profile image path -->
+      <img src="profile_pic.png" alt="Nethra Shri Palaniappan" class="profile-pic" />
+
+      <p>
+        I am an AI/ML and Data Science professional with over 11 years of experience specializing in 
+        <strong>Generative AI, Retrieval-Augmented Generation (RAG), Multi-Agent Systems, and Edge AI deployment</strong>. 
+        My focus lies in architecting practical, production-grade intelligence that bridges enterprise workflows 
+        and local inference constraints.
+      </p>
+
+      <p>
+        Currently, I work on enterprise AI initiatives at HCLTech, building AI Copilots and automated advisory systems 
+        integrating SAP BTP, SAP HANA Cloud, and Python backends. Previously, I engineered edge-optimized language 
+        models, Wi-Fi 7 router telemetry models, and deep learning recommendation pipelines for telecommunications platforms.
+      </p>
+
+      <p>
+        I believe impactful AI comes from combining strong mathematical first principles with pragmatic engineering—delivering 
+        accurate, low-latency solutions tailored to real-world operational environments.
+      </p>
+    </div>
+
+    <section id="projects">
+      <h2>Selected Projects</h2>
+      <ul class="item-list">
+        <li>
+          <span class="item-date">2026</span>
+          <a href="#" class="item-link">Enterprise Order Management AI Copilot &amp; EDI Suspense Advisor (SAP BTP, HANA Cloud, FastAPI)</a>
+        </li>
+        <li>
+          <span class="item-date">2026</span>
+          <a href="#" class="item-link">Local RAG Network Troubleshooting Assistant using Quantized Gemma-3-270M</a>
+        </li>
+        <li>
+          <span class="item-date">2025</span>
+          <a href="#" class="item-link">Edge-Deployed TFLite Bandwidth Allocation Model for Wi-Fi 7 Routers</a>
+        </li>
+        <li>
+          <span class="item-date">2025</span>
+          <a href="#" class="item-link">Deep Learning OTT Recommendation Engine (NCF, Wide &amp; Deep, Variational Autoencoder)</a>
+        </li>
+      </ul>
     </section>
 
-    <section id="skills" class="py-20 border-y border-slate-800 bg-[#111a2e]">
-        <div class="max-w-6xl mx-auto px-6">
-            <h3 class="text-white text-2xl font-bold mb-12">Technical Expertise</h3>
-            <div class="grid grid-cols-1 md:grid-cols-4 gap-6 text-sm">
-                <div class="p-6 rounded-xl bg-slate-900 border border-slate-800">
-                    <h4 class="text-blue-400 font-bold mb-3 uppercase tracking-wider">AI & GenAI</h4>
-                    <p>LLM Fine-tuning, RAG Architecture, Prompt Engineering, Semantic Search, Vector Databases.</p>
-                </div>
-                <div class="p-6 rounded-xl bg-slate-900 border border-slate-800">
-                    <h4 class="text-blue-400 font-bold mb-3 uppercase tracking-wider">Frameworks</h4>
-                    <p>LangChain, HuggingFace, TensorFlow, Scikit-learn, Keras, NLTK, SpaCy.</p>
-                </div>
-                <div class="p-6 rounded-xl bg-slate-900 border border-slate-800">
-                    <h4 class="text-blue-400 font-bold mb-3 uppercase tracking-wider">Cloud & Tools</h4>
-                    <p>AWS, Azure, Power BI, Git, JIRA, StackStorm, MySQL, MongoDB.</p>
-                </div>
-                <div class="p-6 rounded-xl bg-slate-900 border border-slate-800">
-                    <h4 class="text-blue-400 font-bold mb-3 uppercase tracking-wider">Languages</h4>
-                    <p>Python, Node.js, Shell Scripting, SQL.</p>
-                </div>
-            </div>
-        </div>
+    <section id="certifications">
+      <h2>Certifications &amp; Credentials</h2>
+      <ul class="item-list">
+        <li>
+          <span class="item-date">2026</span>
+          <span>AWS Certified AI Practitioner</span>
+        </li>
+        <li>
+          <span class="item-date">2026</span>
+          <span>L3 Engineer in Generative AI, LLMs, RAG, LangChain &amp; Agentic AI</span>
+        </li>
+      </ul>
     </section>
+  </main>
 
-    <section id="projects" class="py-20 px-6 max-w-6xl mx-auto">
-        <div class="flex justify-between items-end mb-16">
-            <div>
-                <h3 class="text-white text-3xl font-bold mb-2">Selected Projects</h3>
-                <p class="text-slate-500">Transforming industries through advanced analytics and automation.</p>
-            </div>
-        </div>
-
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
-            <div class="group p-8 rounded-2xl bg-slate-900 border border-slate-800 hover:border-blue-500/50 transition duration-300">
-                <span class="text-blue-500 text-xs font-bold uppercase">Verizon Communications</span>
-                <h4 class="text-white text-xl font-bold mt-2 mb-4">RAG-Enhanced WiFi Troubleshooting</h4>
-                <p class="text-slate-400 text-sm leading-relaxed mb-6">Developed an intelligent chatbot leveraging Gemma-3-270M and vector embeddings for automated network diagnostics and semantic documentation retrieval.</p>
-                <div class="flex flex-wrap gap-2">
-                    <span class="px-3 py-1 rounded-full bg-blue-500/10 text-blue-400 text-xs">Gemma</span>
-                    <span class="px-3 py-1 rounded-full bg-blue-500/10 text-blue-400 text-xs">Vector DB</span>
-                    <span class="px-3 py-1 rounded-full bg-blue-500/10 text-blue-400 text-xs">RAG</span>
-                </div>
-            </div>
-
-            <div class="group p-8 rounded-2xl bg-slate-900 border border-slate-800 hover:border-purple-500/50 transition duration-300">
-                <span class="text-purple-500 text-xs font-bold uppercase">Verizon Communications</span>
-                <h4 class="text-white text-xl font-bold mt-2 mb-4">OTT Recommender System</h4>
-                <p class="text-slate-400 text-sm leading-relaxed mb-6">Implemented Neural Collaborative Filtering (NCF) and SoftMax DNNs using TensorFlow 2.0 to predict user engagement with high accuracy.</p>
-                <div class="flex flex-wrap gap-2">
-                    <span class="px-3 py-1 rounded-full bg-purple-500/10 text-purple-400 text-xs">Deep Learning</span>
-                    <span class="px-3 py-1 rounded-full bg-purple-500/10 text-purple-400 text-xs">TensorFlow</span>
-                </div>
-            </div>
-
-            <div class="group p-8 rounded-2xl bg-slate-900 border border-slate-800 hover:border-emerald-500/50 transition duration-300">
-                <span class="text-emerald-500 text-xs font-bold uppercase">Diageo Business Services</span>
-                <h4 class="text-white text-xl font-bold mt-2 mb-4">Automated Tax Validation</h4>
-                <p class="text-slate-400 text-sm leading-relaxed mb-6">Designed a classification model using Fuzzy Logic and SVM to automate global vendor tax calculations, reducing manual errors and saving costs.</p>
-                <div class="flex flex-wrap gap-2">
-                    <span class="px-3 py-1 rounded-full bg-emerald-500/10 text-emerald-400 text-xs">Fuzzy Logic</span>
-                    <span class="px-3 py-1 rounded-full bg-emerald-500/10 text-emerald-400 text-xs">Python</span>
-                </div>
-            </div>
-
-            <div class="group p-8 rounded-2xl bg-slate-900 border border-slate-800 hover:border-orange-500/50 transition duration-300">
-                <span class="text-orange-500 text-xs font-bold uppercase">Adobe Systems</span>
-                <h4 class="text-white text-xl font-bold mt-2 mb-4">Self-Healing Automation</h4>
-                <p class="text-slate-400 text-sm leading-relaxed mb-6">Built a platform using StackStorm to automate disk failure recovery and service restarts using failure pattern classification (TF-IDF/Word2vec).</p>
-                <div class="flex flex-wrap gap-2">
-                    <span class="px-3 py-1 rounded-full bg-orange-500/10 text-orange-400 text-xs">NLP</span>
-                    <span class="px-3 py-1 rounded-full bg-orange-500/10 text-orange-400 text-xs">StackStorm</span>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <footer class="py-12 border-t border-slate-800 mt-20">
-        <div class="max-w-6xl mx-auto px-6 flex flex-col md:flex-row justify-between items-center gap-6">
-            <div class="text-sm">
-                <p class="text-white font-bold">Nethra Shri P</p>
-                <p class="text-slate-500">nethrashri@rediffmail.com</p>
-            </div>
-            <p class="text-slate-500 text-xs">© 2026 Hosted on GitHub Pages</p>
-        </div>
-    </footer>
+  <footer>
+    <div class="social-links">
+      <a href="https://github.com/nethrashri" target="_blank">GitHub</a>
+      <a href="https://linkedin.com" target="_blank">LinkedIn</a>
+      <a href="mailto:your.email@example.com">Email</a>
+    </div>
+    <p>&copy; 2026 Nethra Shri Palaniappan. Built with a clean minimalist layout.</p>
+  </footer>
 
 </body>
 </html>
